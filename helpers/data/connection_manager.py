@@ -194,7 +194,7 @@ class ConnectionManager:
             if self._conn_type in ("duckdb",):
                 if self._connection is None:
                     self.connect()
-                self._connection.sql("SELECT 1").fetchone()
+                self._connection.sql("SELECT 1").fetchall()
                 return {"ok": True, "type": self._conn_type, "message": "Connected"}
 
             elif self._conn_type in _PG_FAMILY:
@@ -211,7 +211,7 @@ class ConnectionManager:
                 if self._connection is None:
                     self.connect()  # registers the views; raises loudly on a missing file
                 if self._connection is not None:
-                    self._connection.sql("SELECT 1").fetchone()
+                    self._connection.sql("SELECT 1").fetchall()
                     count = len(self._csv_views)
                     return {"ok": count > 0, "type": "csv",
                             "message": f"{count} CSV files registered as DuckDB views"}

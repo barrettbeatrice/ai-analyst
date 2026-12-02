@@ -481,7 +481,7 @@ def check_connection(source_info=None):
             }
         try:
             conn = duckdb.connect(str(db_path), read_only=True)
-            conn.sql("SELECT 1").fetchone()
+            conn.sql("SELECT 1").fetchall()
             conn.close()
             return {
                 "ok": True,

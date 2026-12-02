@@ -149,7 +149,7 @@ def _profile_table_duckdb(conn, table_name, schema_prefix=""):
 
     # Row count
     try:
-        row_count = int(conn.sql(f"SELECT COUNT(*) AS n FROM {qualified}").fetchone()[0])
+        row_count = int(conn.sql(f"SELECT COUNT(*) AS n FROM {qualified}").fetchall()[0][0])
     except Exception:
         row_count = 0
 
